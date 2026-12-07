@@ -147,32 +147,34 @@
 
             <h3 class="project-title">TalkiePal</h3>
             <p class="project-summary">
-              A pronunciation training app for children with speech and language
-              disorders, with games for kids and progress tracking for parents
-              and therapists.
+              An AI-assisted pronunciation training app for children with speech
+              and language disorders. Children practise through games, and the
+              app pinpoints exactly which sounds they get wrong.
             </p>
 
-            <p class="my-role"><strong>My role:</strong> UI/UX design, the whole child app, AI-generated practice and both progress pages.</p>
+            <p class="my-role"><strong>My role:</strong> UI/UX designer and Flutter developer: the whole child app, the AI speech service and both progress pages.</p>
 
             <ul class="points">
-              <li>Designed a sensory-friendly, child-centred interface for children with speech disorders, including autism.</li>
-              <li>Built the kids’ app: four levels, speaking practice and six games made with Flutter and Flame.</li>
-              <li>Used Llama 3.2 through Ollama to generate fresh practice words for every session.</li>
+              <li>Built a FastAPI speech service: faster-whisper transcribes the child’s voice, and a wav2vec2 phoneme model scores each sound to find specific mispronunciations.</li>
+              <li>Integrated Llama 3.2 via Ollama to generate fresh practice words, questions and minimal pairs as structured JSON for every session.</li>
+              <li>Built the kids’ app: 4 levels, 39 speaking topics, drills for 8 difficult sounds and 6 speech games made with Flame.</li>
+              <li>Designed a sensory-friendly interface for autistic children: the Dino mascot, a calm pastel palette, large tap targets and star-based feedback with no fail screens.</li>
             </ul>
 
             <dl class="stats">
-              <div><dt>4</dt><dd>levels</dd></div>
-              <div><dt>39</dt><dd>topics</dd></div>
+              <div><dt>39</dt><dd>speaking topics</dd></div>
+              <div><dt>8</dt><dd>difficult sounds</dd></div>
               <div><dt>6</dt><dd>speech games</dd></div>
             </dl>
 
             <ul class="stack" aria-label="Tech stack">
               <li>Flutter</li>
-              <li>Dart</li>
               <li>Flame</li>
               <li>Firebase</li>
-              <li>Ollama · Llama 3.2</li>
-              <li>Speech-to-text</li>
+              <li>FastAPI</li>
+              <li>faster-whisper</li>
+              <li>wav2vec2</li>
+              <li>Llama 3.2 · Ollama</li>
               <li>Figma</li>
             </ul>
 
@@ -216,7 +218,7 @@
                 <li>GPS geofence: clock-in only works within 100 m of the restaurant, checked on the server with the Haversine formula and a GPS accuracy limit.</li>
                 <li>Late detection from the owner’s shift settings and grace period, plus off days, leave and MC.</li>
                 <li>Owner dashboard with monthly reports and CSV export; installable on phones as a PWA.</li>
-                <li>61 automated feature tests covering clock-in rules, roles, login throttling and password security.</li>
+                <li>37 PHPUnit feature tests covering clock-in rules, roles, login throttling and password security.</li>
               </ul>
 
               <ul class="stack" aria-label="Tech stack">
@@ -467,7 +469,7 @@
                   <li>Designed, built and deployed a responsive, mobile-first restaurant website with HTML, CSS and JavaScript, hosted on Netlify.</li>
                   <li>Built a data-driven menu of 37 items across 6 categories; prices and shop details live in one config file.</li>
                   <li>Optimised for search with Google Search Console and for accessibility with keyboard navigation and ARIA labels.</li>
-                  <li>Built a Laravel staff attendance system now used daily by the restaurant’s staff, with GPS-geofenced clock-in, late detection, monthly reports and CSV export, backed by 61 automated tests.</li>
+                  <li>Built a Laravel staff attendance system now used daily by the restaurant’s staff, with GPS-geofenced clock-in, late detection, monthly reports and CSV export, backed by 37 PHPUnit feature tests.</li>
                 </ul>
                 <p class="timeline-links">
                   <a href="https://bensfry.netlify.app/" target="_blank" rel="noopener">Live site ↗</a>
