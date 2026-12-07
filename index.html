@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://khairulmissa.github.io/">
   <meta property="og:title" content="Khairulmissa Miswany | Software Engineering Student">
-  <meta property="og:description" content="Flutter apps, a live freelance website and a speech-therapy app for children. Open to internship from March 2027.">
+  <meta property="og:description" content="An AI speech-therapy app for children, a live restaurant website and attendance system for a client, and a PyTorch image classifier. Open to internship from March 2027.">
   <meta property="og:image" content="https://khairulmissa.github.io/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -216,9 +216,9 @@
 
               <ul class="points">
                 <li>GPS geofence: clock-in only works within 100 m of the restaurant, checked on the server with the Haversine formula and a GPS accuracy limit.</li>
-                <li>Late detection from the owner’s shift settings and grace period, plus off days, leave and MC.</li>
-                <li>Owner dashboard with monthly reports and CSV export; installable on phones as a PWA.</li>
-                <li>37 PHPUnit feature tests covering clock-in rules, roles, login throttling and password security.</li>
+                <li>Owner tools for staff accounts, shift times, late-arrival grace periods and day-offs, with role-based access for owner and staff.</li>
+                <li>Monthly attendance calendar report with Excel-ready CSV export; installable on staff phones as a PWA.</li>
+                <li>Database row locking blocks duplicate clock-ins, and 37 PHPUnit feature tests cover clock-in rules, roles, login throttling and password security.</li>
               </ul>
 
               <ul class="stack" aria-label="Tech stack">
@@ -262,7 +262,7 @@
               <ul class="points">
                 <li>Data-driven menu of 37 items across 6 categories, with filters, best sellers and a full menu board. The owner edits prices in one config file.</li>
                 <li>Live “Open now / Closed” status in Malaysia time, with one-tap WhatsApp, call, Google Maps and Waze to bring in walk-in customers.</li>
-                <li>Optimised for search (meta tags, sitemap, Google Search Console) and accessibility (keyboard navigation, ARIA labels).</li>
+                <li>Optimised for search and sharing (meta tags, sitemap, Open Graph, Google Search Console), accessibility (keyboard navigation, ARIA labels, reduced motion) and fast mobile loading with lazy-loaded images.</li>
               </ul>
 
               <ul class="stack" aria-label="Tech stack">
@@ -300,9 +300,9 @@
               </p>
 
               <ul class="points">
-                <li>Fine-tuned an ImageNet-pretrained MobileNetV2 on Food-101 in PyTorch and compared two transfer-learning strategies.</li>
-                <li>Partial fine-tuning beat feature extraction by 4.7 points, reaching 91.5% test accuracy on 1,500 held-out images.</li>
-                <li>Error analysis with a confusion matrix, then served the model through a FastAPI /predict endpoint (9.2 MB, about 24 ms per image on CPU).</li>
+                <li>Fine-tuned an ImageNet-pretrained MobileNetV2 in PyTorch on 10 Food-101 classes (10,000 images), reaching 91.5% test accuracy and 0.915 macro F1.</li>
+                <li>Built the full pipeline (stratified 70/15/15 split, augmentation, best-checkpoint selection) and compared frozen vs partial fine-tuning, raising test accuracy from 86.9% to 91.5%.</li>
+                <li>Analysed all 127 misclassified images, verified third-party pretrained weights by SHA-256 hash, and served the model through a FastAPI /predict endpoint (9.2 MB, about 24 ms per image on CPU).</li>
               </ul>
 
               <dl class="stats">
@@ -314,6 +314,8 @@
               <ul class="stack" aria-label="Tech stack">
                 <li>Python</li>
                 <li>PyTorch</li>
+                <li>torchvision</li>
+                <li>scikit-learn</li>
                 <li>MobileNetV2</li>
                 <li>FastAPI</li>
                 <li>Kaggle</li>
@@ -349,9 +351,9 @@
               </p>
 
               <ul class="points">
-                <li>End-to-end booking flow with wishlist and reviews, stored in a local SQLite database with hashed passwords.</li>
-                <li>Admin dashboard to manage experiences, bookings and users, with PDF reports to export and share.</li>
-                <li>Map view and geolocation to find places near the user.</li>
+                <li>End-to-end booking management for users and admins, with dynamic activity browsing, wishlists and reviews.</li>
+                <li>Local SQLite database for accounts, bookings and listings, with SHA-256 password hashing and separate user and admin sign-in.</li>
+                <li>Admin reports module with monthly revenue and booking-status charts, plus PDF export of bookings.</li>
               </ul>
 
               <ul class="stack" aria-label="Tech stack">

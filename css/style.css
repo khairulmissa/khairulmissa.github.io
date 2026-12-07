@@ -1175,3 +1175,26 @@ a:hover { color: var(--accent); }
 /* Two cards per row so four cards make a clean 2 × 2 grid */
 .project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 .project-media-image img { object-position: center; }
+
+/* Case study: speech scoring pipeline */
+.pipeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.pipeline li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pipeline strong { font-size: 16px; color: var(--accent); }
+.pipeline span { font-size: 15px; color: var(--muted); }

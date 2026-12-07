@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TalkiePal Case Study | Khairulmissa Miswany</title>
-  <meta name="description" content="How I designed and built the child app, AI-generated practice and progress pages for TalkiePal, a pronunciation training app for children with speech and language disorders.">
+  <meta name="description" content="How I designed and built the child app, AI speech scoring, AI-generated practice and progress pages for TalkiePal, a pronunciation training app for children with speech and language disorders.">
   <meta name="author" content="Khairulmissa Miswany">
   <meta name="theme-color" content="#F5F5F2">
   <link rel="canonical" href="https://khairulmissa.github.io/talkiepal.html">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://khairulmissa.github.io/talkiepal.html">
   <meta property="og:title" content="TalkiePal Case Study | Khairulmissa Miswany">
-  <meta property="og:description" content="Designing a calm, game-based speech practice app for children, with progress pages for kids and parents.">
+  <meta property="og:description" content="Designing a calm, game-based speech practice app for children, with phoneme-level speech scoring and progress pages for kids and parents.">
   <meta property="og:image" content="https://khairulmissa.github.io/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
           </div>
           <div>
             <dt>I built</dt>
-            <dd>Child app, AI practice, progress pages</dd>
+            <dd>Child app, AI speech service, progress pages</dd>
           </div>
           <div>
             <dt>Team</dt>
@@ -112,9 +112,10 @@
           <h2 class="cs-h2">The app</h2>
           <p class="cs-text">
             TalkiePal turns practice into short games guided by a friendly
-            dinosaur. Children say words out loud and get instant feedback from
-            the phone’s speech recognition, while an AI model creates fresh
-            practice words for every session. Parents see what to practise
+            dinosaur. Children say words out loud, and a speech service
+            transcribes them with Whisper and scores every sound with a phoneme
+            model, so the app can tell exactly which sound was wrong. An AI
+            model creates fresh practice words for every session. Parents see what to practise
             next, and therapists can follow up through the app.
           </p>
         </div>
@@ -130,8 +131,9 @@
             <p class="owner-label">My part</p>
             <ul class="points">
               <li><strong>UI/UX for the whole app:</strong> every screen, colour and component, plus Dino the mascot, so children, parents and therapists all get one consistent, child-safe experience</li>
-              <li><strong>The entire child app:</strong> 4 levels and 39 topics of speaking practice, with instant feedback from speech recognition</li>
-              <li><strong>AI-generated practice:</strong> Llama 3.2 running locally through Ollama creates fresh words for every session, so children practise new words instead of memorising the same list</li>
+              <li><strong>The entire child app:</strong> 4 levels, 39 speaking topics and dedicated drills for 8 difficult sounds (CH, L, R, S, SH, TH, V, W)</li>
+              <li><strong>AI speech service:</strong> a FastAPI service where faster-whisper transcribes the child’s voice and a wav2vec2 phoneme model scores each sound, pinpointing the exact mispronunciation</li>
+              <li><strong>AI-generated practice:</strong> Llama 3.2 running locally through Ollama creates fresh words, questions and minimal pairs as structured JSON for every session, so children practise new material instead of memorising the same list</li>
               <li><strong>Six speech games built with Flame,</strong> from Minimal Pairs to Voice Rocket, turning repetitive drills into play children ask for</li>
               <li><strong>Kids’ progress page:</strong> stars, streaks and badges that bring children back to practise every day</li>
               <li><strong>Parent progress page:</strong> turns raw scores into clear next steps, with weak words, mixed-up sounds and a weekly speaking trend</li>
@@ -148,6 +150,23 @@
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Speech pipeline -->
+    <section class="section">
+      <div class="container">
+        <h2 class="cs-h2">How the speech scoring works</h2>
+        <p class="cs-text cs-text-wide">
+          A simple “right or wrong” isn’t useful to a child learning sounds, so
+          every attempt goes through a short pipeline.
+        </p>
+        <ol class="pipeline">
+          <li><strong>1. Record</strong><span>The child says the word in the app.</span></li>
+          <li><strong>2. Transcribe</strong><span>faster-whisper on a FastAPI service turns the audio into text.</span></li>
+          <li><strong>3. Score each sound</strong><span>A wav2vec2 phoneme model compares every sound with the target word.</span></li>
+          <li><strong>4. Give feedback</strong><span>The app shows stars and the exact sound to practise next.</span></li>
+        </ol>
       </div>
     </section>
 
@@ -280,7 +299,8 @@
         <h2 class="cs-h2">What I learned</h2>
         <ul class="learnings">
           <li>Designing for children means removing things. Every extra button is a chance to get lost.</li>
-          <li>Running an AI model locally taught me to design around waiting, so the child always has something to look at while new words load.</li>
+          <li>Scoring speech word by word wasn’t enough: a child can say “rabbit” almost right and still miss the R. Moving to phoneme-level scoring with wav2vec2 made the feedback specific enough to act on.</li>
+          <li>Running AI models locally taught me to design around waiting, so the child always has something to look at while new words load.</li>
           <li>Progress data is only useful when it leads to an action, so every weak spot on the parent page points to what to practise next.</li>
         </ul>
       </div>
